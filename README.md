@@ -1,198 +1,178 @@
-<div align="center">
+# React Hooks & MERN Practice
 
-<img src="https://www.cloudanalogy.co.uk/wp-content/uploads/2019/06/react.png" style="width:150px; height:150px"> </img>
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Jest](https://img.shields.io/badge/Jest-Testing-C21325?logo=jest&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-<!-- Encabezado -->
-## React Hooks & MERN
-### Abril 2022
-### Autor 
+Hands-on practice exercises covering modern JavaScript (ES6+), React 18 functional components, the `useState` hook, `PropTypes` validation, and Jest unit testing. Built as three self-contained modules that progress from CDN-loaded JSX to Create React App workspaces with automated tests.
 
-| Nombre | Numero De Cuenta | Correo |
-|:-------------:| :-----:|:-----:|
-| Edgar Josué Benedetto Godoy | `20171033802` | [Gmail](mailto:ejbg597@gmail.com) |
+> **Archived practice repository** — React Hooks & MERN study exercises (April 2022). Archived after completing the initial JavaScript, React fundamentals, `useState`, and Jest unit-testing modules; no Express or MongoDB backend was added to this repository.
 
-</div>
+## Overview
 
-____
-____
-### Roadmap para aprender React
+This repository captures an incremental path into React development:
 
-![Roadmap](https://roadmap.sh/roadmaps/react.png)
+- **Module 1 (`01_IntroReact`)**: Renders JSX directly in the browser using React 16, ReactDOM 16, and Babel Standalone loaded from unpkg CDN—no build step required.
+- **Module 2 (`02_ModernJS`)**: A Create React App sandbox containing 12 focused ES6+ scripts (immutability with spread, destructuring, ES modules, promises, `fetch`, and `async`/`await`) backed by a sample superhero dataset.
+- **Module 3 (`03_CounterApp`)**: A React 18 application (`createRoot`) implementing two functional components (`PrimeraApp` and `CounterApp` with `useState`), runtime prop validation via `PropTypes` and `defaultProps`, and a Jest unit-test suite covering both pure JS modules and component rendering.
 
-_____
+## Features
 
-## Instalaciones recomendadas
+Each module and exercise targets a specific set of JavaScript, React, or testing concepts:
 
-### Instalaciones Necesarias
-* [Google Chrome](https://www.google.com/chrome/)
+| Module / Exercise | Hooks & concepts practiced |
+|---|---|
+| [01_IntroReact/index.html](01_IntroReact/index.html) | JSX compilation with Babel Standalone, `ReactDOM.render`, mounting into `#root` via CDN |
+| [02_ModernJS/src/bases/01_variables.js](02_ModernJS/src/bases/01_variables.js) | `const`, `let`, and block scoping |
+| [02_ModernJS/src/bases/02_template_string.js](02_ModernJS/src/bases/02_template_string.js) | Template literals and expression interpolation |
+| [02_ModernJS/src/bases/03_objetos_literales.js](02_ModernJS/src/bases/03_objetos_literales.js) | Object literals, `console.table`, shallow cloning with object spread (`{...obj}`) |
+| [02_ModernJS/src/bases/04_arreglos.js](02_ModernJS/src/bases/04_arreglos.js) | Immutable array updates with spread (`[...arr, item]`), `Array.prototype.map` |
+| [02_ModernJS/src/bases/05_funciones.js](02_ModernJS/src/bases/05_funciones.js) | Function expressions, arrow functions, implicit object returns |
+| [02_ModernJS/src/bases/06_desestructuracion_objetos.js](02_ModernJS/src/bases/06_desestructuracion_objetos.js) | Object destructuring, property renaming, default parameter values, nested destructuring |
+| [02_ModernJS/src/bases/07_destructuracion_arreglos.js](02_ModernJS/src/bases/07_destructuracion_arreglos.js) | Array destructuring, skipping elements, `useState`-style `[value, setter]` tuple pattern |
+| [02_ModernJS/src/bases/08_import_export_arrayfuncs.js](02_ModernJS/src/bases/08_import_export_arrayfuncs.js) | Default and named ES module exports/imports, `Array.prototype.find` and `filter` |
+| [02_ModernJS/src/bases/09_promesas.js](02_ModernJS/src/bases/09_promesas.js) | Asynchronous `Promise` creation, `setTimeout`, `.then()`, `.catch()`, `.finally()` |
+| [02_ModernJS/src/bases/10_fetchAPI.js](02_ModernJS/src/bases/10_fetchAPI.js) | Browser `fetch()` against Giphy's random GIF API, chained promises, DOM image creation |
+| [02_ModernJS/src/bases/11_async_await.js](02_ModernJS/src/bases/11_async_await.js) | `async`/`await` syntax and `try`/`catch` error handling over `fetch()` |
+| [02_ModernJS/src/bases/12_operador_ternario.js](02_ModernJS/src/bases/12_operador_ternario.js) | Conditional ternary operator and `&&` short-circuit evaluation |
+| [03_CounterApp/src/PrimeraApp.js](03_CounterApp/src/PrimeraApp.js) | Functional component, JSX fragments (`<>...</>`), prop destructuring, `PropTypes.string.isRequired`, `defaultProps` |
+| [03_CounterApp/src/CounterApp.js](03_CounterApp/src/CounterApp.js) | `useState` hook (`[counter, setCounter]`), functional state updater `(c) => c + 1`, click handlers (`+`, `Reset`, `-`), `PropTypes.number.isRequired` |
+| [03_CounterApp/src/tests/](03_CounterApp/src/tests) | Jest `describe`/`test`/`expect`, `toBe` vs. `toEqual`, async promise tests (`done` & `async`/`await`), component rendering tests |
 
-* [React Developer Tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=es&authuser=1)
+## Architecture
 
-* [Redux Devtools](https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=es)
+Because the repository was archived after Module 3, all implemented code runs client-side (no Express API or MongoDB layer is present). The diagram below reflects the actual modules, component state flow, and test harness in the codebase:
 
-* [Visual Studio Code](https://code.visualstudio.com/)
+```mermaid
+flowchart LR
+    subgraph M1["01_IntroReact (Static HTML)"]
+        HTML["index.html<br/>React 16 + Babel CDN"] --> DOM1["DOM #root"]
+    end
 
-* [Postman](https://www.postman.com/downloads/)
+    subgraph M2["02_ModernJS (CRA Sandbox)"]
+        BASES["src/bases/01..12<br/>ES6+ scripts"] --> HEROES["src/data/heroes.js"]
+        BASES --> GIPHY["Giphy Random GIF API<br/>(fetch / async-await)"]
+    end
 
-* [Mongo Compass](https://www.mongodb.com/try/download/compass)
-
-* [Git](https://git-scm.com/)
-
-* [Node](https://nodejs.org/es/)
-
-
-## Extensiones de VSCode
-[Activitus Bar](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.activitusbar)
-
-### Configuración del Bracket Pair Colorizer 2
-
-[Bracket Pair Colorizer 2](https://marketplace.visualstudio.com/items?itemName=CoenraadS.bracket-pair-colorizer-2)
+    subgraph M3["03_CounterApp (React 18 + Jest)"]
+        IDX["src/index.js<br/>createRoot(#root)"] --> PA["PrimeraApp<br/>PropTypes + defaultProps"]
+        IDX -. "commented toggle" .-> CA["CounterApp<br/>useState(value)"]
+        CA --> BTN["Click handlers<br/>+ / Reset / -"]
+        BTN --> CA
+        TESTS["src/tests/*.test.js<br/>Jest + Testing Library"] --> PA
+        TESTS --> BASEMOD["src/base/* + src/data/heroes.js"]
+    end
 ```
-"bracket-pair-colorizer-2.colors": [
-    "#fafafa",
-    "#9F51B6",
-    "#F7C244",
-    "#F07850",
-    "#9CDD29",
-    "#C497D4"
-],
-```
-### Tema que estoy usando en VSCode:
 
-* [Monokai Night](https://marketplace.visualstudio.com/items?itemName=fabiospampinato.vscode-monokai-night)
+| Part | Role in `03_CounterApp` |
+|---|---|
+| `src/index.js` | Mounts the root React 18 tree via `createRoot(document.getElementById('root'))` (keeps React `< 18` `ReactDOM.render` in comments for comparison). |
+| `src/PrimeraApp.js` | Stateless functional component displaying a required `saludo` heading, an array, a formatted JSON object, and a default `subtitulo`. |
+| `src/CounterApp.js` | Stateful functional component managing a numeric counter initialized from the required `value` prop via `useState`. |
+| `src/base/` & `src/tests/` | Exported copies of 7 Modern JS modules paired with 8 Jest test files and `src/setupTests.js`. |
 
-* [Iconos](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme)
+## Tech stack
 
-### Instalaciones recomendadas sobre React
-* [ES7 React/Redux](https://marketplace.visualstudio.com/items?itemName=dsznajder.es7-react-js-snippets)
+| Layer | Technology |
+|---|---|
+| Language | JavaScript (ES6+) |
+| UI library | React 18 (`react`, `react-dom` in `02_ModernJS` and `03_CounterApp`; React 16 CDN in `01_IntroReact`) |
+| Tooling & bundling | Create React App (`react-scripts` 5.0.0), Babel Standalone 6 (`01_IntroReact`) |
+| Prop validation | `prop-types` |
+| Testing | Jest (bundled with `react-scripts`), `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` |
+| External API (demo scripts) | Giphy Random GIF REST API |
 
-* [Simple React Snippets](https://marketplace.visualstudio.com/items?itemName=burkeholland.simple-react-snippets)
+## Getting started
 
-* [Auto Close Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-close-tag)
+### Prerequisites
 
-____
+- A modern web browser (sufficient for `01_IntroReact`).
+- [Node.js](https://nodejs.org/) (v16 or v18 recommended for `react-scripts` 5.0.0) and npm.
 
-### Conceptos básicos de React
-1. ¿ Qué es un componente?
-    * Pequeña pieza de código encapsulada re-utilizable que puede tener estado o no
-2. ¿ Qué es un estado?
-   * Es una variable que se actualiza en tiempo real, en otras palabras, el estado es como se encuentra la información del componente en un momento determinado del tiempo
-3. ¿ Qué es un router?
-   * Es un componente que permite navegar entre distintas páginas sin refrescar la página entera, dentro de un router se pueden tener páginas
-4. ¿ Qué es una propiedad?
-   * Es una variable que se pasa como parámetro a un componente, sirve para comunicarse entre componentes. Los componentetes tienen padres, los cuales son los llamados a esos componentes
-      ```jsx
-      ReactDOM.render(
-         <App />
-         document.getElementById('root')
-      )
-      ```
-5. ¿ Qué es un Hook?
-    * Es una funcion con una estructura especifica, para la cual se necesita importar un use{Algo} por ejemplo useState (useState es un hook)
-    ```jsx
-    const useState = () => {
-        const [state, setState] = React.useState(0)
-        return [state, setState]
-    }
-    ```
-6. ¿ Qué son las pruebas unitarias?
-    * Enfocadas en pequeñas funcionalidades
-7. ¿ Qué es una prueba de integración?
-   * Enfocadas en una aplicación completa, es decir, enfocadas en como reaccionan varias funcionalidades en conjunto
-8. Características de las pruebas
-    1. Fácil de escribir
-    2. Fácil de leer
-    3. Confiables
-    4. Rápidas
-    5. Principalmente unitarias
-9. ¿ Qué es AAA?
-   * Arrange, Act, Assert o Arreglar, Actuar y Afirmar.
-        1. Arrange | Arreglar: Inicializar variables, importaciones necesarias, preparar el entorno para la prueba
-        2. Act | Actuar: Llamar métodos, simular clicks, realizar acciones sobre el paso anterior
-        3. Assert | Afirmar: Observar los resultados 
-### Snipets útiles en React 
-* [React Snippets](https://marketplace.visualstudio.com/items?itemName=formulahendry.react-snippets)
+### Module 1: Intro React (CDN)
 
-1. rafcp --> Crea un componente con la validación de tipos de los props y exportación por defecto
-______
-### Comandos utiles ```npm```
+Open `01_IntroReact/index.html` directly in your browser (requires internet access to load React 16 and Babel Standalone from unpkg).
 
-* Resolver problemas de dependencias
+### Module 2: Modern JS sandbox
 
-```js
-npm install --legacy-peer-deps
+```bash
+cd 02_ModernJS
 npm install
-npm run start:dev
+npm start
 ```
 
-### Comandos utiles ```nest```
+`src/index.js` logs `"JavaScript Moderno"` by default. To execute a specific exercise in the browser console, import or paste the desired file from `02_ModernJS/src/bases/` into `02_ModernJS/src/index.js`.
 
-* Generador de CRUD completo
+### Module 3: CounterApp
 
-```js
-nest g resource <nombreEntidad>
+```bash
+cd 03_CounterApp
+npm install
+npm start
 ```
-_____
-### Resolución de errores Postman
 
-* Evitar el error al crear evento --> "message": "Invalid param id. Number expected"
+> If npm reports peer-dependency conflicts on newer Node/npm versions, run `npm install --legacy-peer-deps` (same command on Windows PowerShell and macOS/Linux).
 
-```js
-@Crud({
-    model: {
-        type: Event 
-  }, 
-  params: {
-      id: {
-          field: 'id',
-        type: 'number',
-        primary: true,
-        disabled: true, // <= DESHABILITAR EL ID
-    }
-  }
-})
+By default, `03_CounterApp/src/index.js` renders `<PrimeraApp saludo="Hola, soy Edgar" />`. To view the interactive counter, swap the commented `root.render(...)` call in [03_CounterApp/src/index.js](03_CounterApp/src/index.js) to `<CounterApp value={1} />`.
+
+## Testing
+
+Unit tests live in `03_CounterApp/src/tests/` and run with Create React App's Jest runner:
+
+```bash
+cd 03_CounterApp
+npm test
 ```
-______
-______
-### Bibliografía
 
-#### Modern JS Documentation
+The 8 test files (`demo.test.js`, `02_template_string.test.js`, `05_funciones.test.js`, `07_destructuracion_arreglos.test.js`, `08_import_export_arrayfuncs.test.js`, `09_promesas.test.js`, `11_async_await.test.js`, and `PrimeraApp.test.js`) cover equality matchers (`toBe` vs. `toEqual`), array/object helpers, resolved and rejected promises, and component rendering.
 
-[Fetch API](https://developer.mozilla.org/es/docs/Web/API/Fetch_API)
-[Promises](https://developer.mozilla.org/es/docs/web/javascript/reference/global_objects/promise)
-[Array find](https://developer.mozilla.org/es/docs/web/javascript/reference/global_objects/array/find)
-[Array filter](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
-[Array map](https://developer.mozilla.org/es/docs/web/javascript/reference/global_objects/array/map)
-[Destructuracion](https://developer.mozilla.org/es/docs/web/javascript/reference/operators/destructuring_assignment)
+Archived-state caveats in the existing test files:
+- `src/tests/11_async_await.test.js` has a stray syntax character (`p`) at the end of line 6 and makes a live HTTP request to Giphy.
+- `src/tests/PrimeraApp.test.js` imports `enzyme` (not listed in `package.json`) while invoking `render` from `@testing-library/react` (whose import is commented out), reflecting an unfinished switch between Testing Library and Enzyme.
 
+## Study notes
 
+Key React and testing notes preserved from the original study log:
 
-#### NEST JS
+- **Component**: A reusable, encapsulated unit of UI that may hold its own state.
+- **Props**: Read-only inputs passed from parent components to child components.
+- **State**: Reactive component data that triggers a re-render when updated.
+- **Hook**: A function following the `use*` convention (such as `useState`) that lets functional components tap into React features.
+- **Router**: Client-side navigation between views without full-page reloads.
+- **Unit vs. integration tests**: Unit tests isolate small pieces of logic; integration tests verify how multiple parts behave together.
+- **AAA pattern**: Structure each test as **Arrange** (set up inputs and imports), **Act** (invoke functions or user events), and **Assert** (verify expected outputs).
 
-[Documentation](https://docs.nestjs.com/)
+Reference docs used during practice: [MDN Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) · [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) · [MDN Destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) · [React Roadmap](https://roadmap.sh/react) · [Create React App](https://create-react-app.dev/docs/getting-started/) · [Jest](https://jestjs.io/).
 
-[Class-Validator](https://github.com/typestack/class-validator#passing-options)
+## Project structure
 
-[Controllers Documentation](https://github.com/nestjsx/crud/wiki/Controllers#params)
+```text
+React_Hooks_MERN/
+├── 01_IntroReact/
+│   └── index.html                  # Standalone React 16 + Babel CDN demo
+├── 02_ModernJS/
+│   ├── package.json                # CRA workspace config (React 18, react-scripts 5)
+│   └── src/
+│       ├── index.js                # Sandbox entry point
+│       ├── bases/                  # 12 ES6+ practice scripts (variables to ternary)
+│       └── data/heroes.js          # Sample DC/Marvel heroes dataset
+├── 03_CounterApp/
+│   ├── package.json                # CRA workspace config with Testing Library
+│   └── src/
+│       ├── index.js                # React 18 createRoot entry point
+│       ├── index.css               # Dark theme & button styling
+│       ├── PrimeraApp.js           # Functional component with PropTypes & defaultProps
+│       ├── CounterApp.js           # Stateful counter component using useState
+│       ├── README.md               # CounterApp exercise specification
+│       ├── setupTests.js           # Jest DOM matchers setup
+│       ├── base/                   # Exported JS modules under test (7 files)
+│       ├── data/heroes.js          # Hero fixture data for unit tests
+│       └── tests/                  # Jest unit & component test suites (8 files)
+├── LICENSE                         # MIT license
+└── README.md                       # Project documentation
+```
 
-[Ejemplo Práctico](https://github.com/lujakob/nestjs-realworld-example-app)
+## License
 
-
-#### Type ORM
-
-[Entities Documentation](https://typeorm.io/#/entities)
-
-#### React JS
-[React Roadmap](https://roadmap.sh/react)
-
-[React Documentation](https://es.reactjs.org/docs/events.html)
-
-[Create React App Documentation](https://create-react-app.dev/docs/getting-started/)
-
-[Jest Documentation](https://jestjs.io/)
-
-[Enzyme Adapter React 17](https://github.com/wojtekmaj/enzyme-adapter-react-17)
-
-[Ezyme Documentation](https://enzymejs.github.io/enzyme/)
-
-[Enzyme To JSON](https://www.npmjs.com/package/enzyme-to-json)
+[MIT](LICENSE) © 2022 Edgar Benedetto
